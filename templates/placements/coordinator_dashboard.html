@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Coordinator Dashboard{% endblock %}
+{% block content %}
+<div class="hero text-center mb-4">
+    <div class="container">
+        <h2>Coordinator Dashboard</h2>
+        <p class="mb-0 opacity-75">Review and verify student placement submissions</p>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <h3>{{ pending_count }}</h3>
+            <p class="text-muted mb-0">Pending Reviews</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <h3>{{ total_confirmed }}</h3>
+            <p class="text-muted mb-0">Confirmed Placements</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <h3>{{ total_companies }}</h3>
+            <p class="text-muted mb-0">Companies</p>
+        </div>
+    </div>
+</div>
+
+<div class="card p-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0"><i class="bi bi-clipboard-check me-2"></i>Pending Reviews</h5>
+        <a href="{% url 'placements:review_queue' %}" class="btn btn-sm btn-primary">View All</a>
+    </div>
+    {% if pending_placements %}
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead><tr><th>Student</th><th>Company</th><th>Role</th><th>Course</th><th>Year</th><th>Action</th></tr></thead>
+            <tbody>
+            {% for p in pending_placements %}
+            <tr>
+                <td>{{ p.student.get_full_name|default:p.student.username }}</td>
+                <td>{{ p.company.name }}</td>
+                <td>{{ p.role }}</td>
+                <td>{{ p.course }}</td>
+                <td>{{ p.year }}</td>
+                <td><a href="{% url 'placements:review_placement' p.pk %}" class="btn btn-sm btn-outline-primary">Review</a></td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-muted text-center py-3">No pending placements to review. Great job!</p>
+    {% endif %}
+</div>
+{% endblock %}

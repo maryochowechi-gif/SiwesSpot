@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h3 class="mb-4"><i class="bi bi-person-circle me-2"></i>My Profile</h3>
+            <table class="table table-borderless">
+                <tr><th>Username</th><td>{{ user.username }}</td></tr>
+                <tr><th>Full Name</th><td>{{ user.get_full_name|default:"—" }}</td></tr>
+                <tr><th>Email</th><td>{{ user.email }}</td></tr>
+                <tr><th>Role</th><td><span class="badge bg-primary">{{ user.get_role_display }}</span></td></tr>
+                {% if user.matric_number %}<tr><th>Matric Number</th><td>{{ user.matric_number }}</td></tr>{% endif %}
+                {% if user.department %}<tr><th>Department</th><td>{{ user.department }}</td></tr>{% endif %}
+                {% if user.course %}<tr><th>Course</th><td>{{ user.course }}</td></tr>{% endif %}
+                {% if user.level %}<tr><th>Level</th><td>{{ user.level }}</td></tr>{% endif %}
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

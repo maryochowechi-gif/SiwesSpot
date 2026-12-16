@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Review Placement{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card p-4 mb-3">
+            <h4>Review Placement Submission</h4>
+            <hr>
+            <div class="row">
+                <div class="col-md-6">
+                    <p><strong>Student:</strong> {{ placement.student.get_full_name|default:placement.student.username }}</p>
+                    <p><strong>Matric:</strong> {{ placement.student.matric_number|default:"—" }}</p>
+                    <p><strong>Department:</strong> {{ placement.department }}</p>
+                    <p><strong>Course / Level:</strong> {{ placement.course }} / {{ placement.level }}</p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>Company:</strong> {{ placement.company.name }}</p>
+                    <p><strong>Role:</strong> {{ placement.role }}</p>
+                    <p><strong>Year:</strong> {{ placement.year }}</p>
+                    <p><strong>Rating:</strong> {{ placement.rating }} / 5</p>
+                </div>
+            </div>
+            <p><strong>Allowance:</strong> {{ placement.allowance|default:"Not specified" }}</p>
+            <p><strong>How Secured:</strong> {{ placement.how_secured }}</p>
+            <p><strong>Experience Note:</strong></p>
+            <div class="bg-light p-3 rounded">{{ placement.experience_note }}</div>
+        </div>
+
+        <div class="card p-4">
+            <h5>Coordinator Decision</h5>
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Action</label>
+                    <select name="action" class="form-select" required>
+                        <option value="confirm">Confirm (Publish)</option>
+                        <option value="reject">Reject</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Comment (optional)</label>
+                    <textarea name="comment" class="form-control" rows="3" placeholder="Reason for decision..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Decision</button>
+                <a href="{% url 'placements:review_queue' %}" class="btn btn-outline-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

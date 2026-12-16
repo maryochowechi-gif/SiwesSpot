@@ -1,0 +1,130 @@
+/* =====================================================
+   Verified Industrial Attachment Placement Board
+   Custom Styles
+   ===================================================== */
+
+:root {
+    --primary: #1a365d;
+    --secondary: #2b6cb0;
+    --accent: #38a169;
+    --light-bg: #f7fafc;
+    --warning-star: #f6ad55;
+    --pending: #ed8936;
+    --rejected: #e53e3e;
+}
+
+/* ---------- Base ---------- */
+body {
+    background-color: var(--light-bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex-grow: 1;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+    background: linear-gradient(135deg, var(--primary), var(--secondary)) !important;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* ---------- Cards ---------- */
+.card {
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+    background-color: var(--secondary);
+    border-color: var(--secondary);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-success {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+/* ---------- Status Badges ---------- */
+.badge-pending {
+    background-color: var(--pending);
+}
+
+.badge-confirmed {
+    background-color: var(--accent);
+}
+
+.badge-rejected {
+    background-color: var(--rejected);
+}
+
+/* ---------- Stars ---------- */
+.star,
+.text-warning {
+    color: var(--warning-star);
+}
+
+/* ---------- Hero Section ---------- */
+.hero {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 3rem 0;
+    border-radius: 0 0 20px 20px;
+}
+
+/* ---------- Stat Cards ---------- */
+.stat-card {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.stat-card h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--secondary);
+}
+
+/* ---------- Recommendation Cards ---------- */
+.recommendation-card {
+    border-left: 4px solid var(--accent);
+}
+
+/* ---------- Footer ---------- */
+footer {
+    margin-top: auto;
+    background: var(--primary);
+    color: #fff;
+}
+
+/* ---------- Forms ---------- */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 0.2rem rgba(43, 108, 176, 0.25);
+}
+
+/* ---------- Utility ---------- */
+.text-truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}

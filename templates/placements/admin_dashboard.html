@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Admin Panel{% endblock %}
+{% block content %}
+<h3 class="mb-4"><i class="bi bi-gear me-2"></i>Admin Dashboard</h3>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card stat-card"><h3>{{ stats.total_users }}</h3><p class="text-muted mb-0">Total Users</p></div></div>
+    <div class="col-md-3"><div class="card stat-card"><h3>{{ stats.total_students }}</h3><p class="text-muted mb-0">Students</p></div></div>
+    <div class="col-md-3"><div class="card stat-card"><h3>{{ stats.total_coordinators }}</h3><p class="text-muted mb-0">Coordinators</p></div></div>
+    <div class="col-md-3"><div class="card stat-card"><h3>{{ stats.companies }}</h3><p class="text-muted mb-0">Companies</p></div></div>
+    <div class="col-md-3"><div class="card stat-card"><h3>{{ stats.total_placements }}</h3><p class="text-muted mb-0">Total Placements</p></div></div>
+    <div class="col-md-3"><div class="card stat-card"><h3>{{ stats.confirmed }}</h3><p class="text-muted mb-0">Confirmed</p></div></div>
+    <div class="col-md-3"><div class="card stat-card"><h3>{{ stats.pending }}</h3><p class="text-muted mb-0">Pending</p></div></div>
+    <div class="col-md-3"><div class="card stat-card"><h3>{{ stats.reports }}</h3><p class="text-muted mb-0">Open Reports</p></div></div>
+</div>
+
+<div class="card p-3">
+    <h5 class="mb-3">Recent Submissions</h5>
+    <div class="table-responsive">
+        <table class="table table-sm table-hover">
+            <thead><tr><th>Student</th><th>Company</th><th>Role</th><th>Status</th><th>Date</th></tr></thead>
+            <tbody>
+            {% for p in recent %}
+            <tr>
+                <td>{{ p.student.username }}</td>
+                <td>{{ p.company.name }}</td>
+                <td>{{ p.role }}</td>
+                <td>
+                    {% if p.status == 'confirmed' %}<span class="badge badge-confirmed">Confirmed</span>
+                    {% elif p.status == 'pending' %}<span class="badge badge-pending">Pending</span>
+                    {% else %}<span class="badge badge-rejected">Rejected</span>{% endif %}
+                </td>
+                <td>{{ p.created_at|date:"d M Y" }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

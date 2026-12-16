@@ -1,0 +1,77 @@
+from django import forms
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from .models import User
+
+
+class StudentRegistrationForm(UserCreationForm):
+    email = forms.EmailField(required=True, widget=forms.EmailInput(attrs={'class': 'form-control'}))
+    matric_number = forms.CharField(max_length=50, required=True, label="Matric Number",
+                                    widget=forms.TextInput(attrs={'class': 'form-control'}))
+    department = forms.CharField(max_length=100, required=True,
+                                 widget=forms.TextInput(attrs={'class': 'form-control'}))
+    course = forms.CharField(max_length=100, required=True,
+                             widget=forms.TextInput(attrs={'class': 'form-control'}))
+    level = forms.ChoiceField(
+        choices=[
+            ('100', '100 Level'), ('200', '200 Level'),
+            ('300', '300 Level'), ('400', '400 Level'), ('500', '500 Level'),
+        ],
+        required=True,
+        widget=forms.Select(attrs={'class': 'form-select'})
+    )
+    username = forms.CharField(widget=forms.TextInput(attrs={'class': 'form-control'}))
+    first_name = forms.CharField(required=False, widget=forms.TextInput(attrs={'class': 'form-control'}))
+    last_name = forms.CharField(required=False, widget=forms.TextInput(attrs={'class': 'form-control'}))
+    password1 = forms.CharField(label="Password", widget=forms.PasswordInput(attrs={'class': 'form-control'}))
+    password2 = forms.CharField(label="Confirm Password", widget=forms.PasswordInput(attrs={'class': 'form-control'}))
+
+    class Meta:
+        model = User
+        fields = [
+            'username', 'email', 'first_name', 'last_name',
+            'matric_number', 'department', 'course', 'level',
+            'password1', 'password2'
+        ]
+
+    def save(self, commit=True):
+        user = super().save(commit=False)
+        user.role = 'student'
+        user.email = self.cleaned_data['email']
+        if commit:
+            user.save()
+        return user
+
+
+class CoordinatorRegistrationForm(UserCreationForm):
+    email = forms.EmailField(required=True, widget=forms.EmailInput(attrs={'class': 'form-control'}))
+    department = forms.CharField(max_length=100, required=True,
+                                 widget=forms.TextInput(attrs={'class': 'form-control'}))
+    username = forms.CharField(widget=forms.TextInput(attrs={'class': 'form-control'}))
+    first_name = forms.CharField(required=False, widget=forms.TextInput(attrs={'class': 'form-control'}))
+    last_name = forms.CharField(required=False, widget=forms.TextInput(attrs={'class': 'form-control'}))
+    password1 = forms.CharField(label="Password", widget=forms.PasswordInput(attrs={'class': 'form-control'}))
+    password2 = forms.CharField(label="Confirm Password", widget=forms.PasswordInput(attrs={'class': 'form-control'}))
+
+    class Meta:
+        model = User
+        fields = [
+            'username', 'email', 'first_name', 'last_name',
+            'department', 'password1', 'password2'
+        ]
+
+    def save(self, commit=True):
+        user = super().save(commit=False)
+        user.role = 'coordinator'
+        user.email = self.cleaned_data['email']
+        if commit:
+            user.save()
+        return user
+
+
+class LoginForm(AuthenticationForm):
+    username = forms.CharField(widget=forms.TextInput(attrs={
+        'class': 'form-control', 'placeholder': 'Username'
+    }))
+    password = forms.CharField(widget=forms.PasswordInput(attrs={
+        'class': 'form-control', 'placeholder': 'Password'
+    }))

@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Browse Placements{% endblock %}
+{% block content %}
+<h3 class="mb-4"><i class="bi bi-search me-2"></i>Verified Placements <span class="badge bg-secondary">{{ total }}</span></h3>
+
+<div class="card p-3 mb-4">
+    <form method="get" class="row g-2 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label small">Search</label>
+            {{ form.q }}
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small">Department</label>
+            {{ form.department }}
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small">Course</label>
+            {{ form.course }}
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small">Year</label>
+            {{ form.year }}
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small">Min Rating</label>
+            {{ form.min_rating }}
+        </div>
+        <div class="col-md-1">
+            <button type="submit" class="btn btn-primary w-100"><i class="bi bi-search"></i></button>
+        </div>
+    </form>
+</div>
+
+<div class="row g-3">
+    {% for p in page_obj %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 p-3">
+            <div class="d-flex justify-content-between mb-2">
+                <h6 class="mb-0">{{ p.company.name }}</h6>
+                <span class="text-warning small">
+                    {% for i in "12345" %}{% if forloop.counter <= p.rating %}<i class="bi bi-star-fill"></i>{% else %}<i class="bi bi-star"></i>{% endif %}{% endfor %}
+                </span>
+            </div>
+            <p class="mb-1"><strong>{{ p.role }}</strong></p>
+            <p class="text-muted small mb-2">{{ p.course }} &bull; {{ p.level }} Level &bull; {{ p.year }}</p>
+            <p class="small text-truncate">{{ p.experience_note|truncatewords:20 }}</p>
+            <a href="{% url 'placements:placement_detail' p.pk %}" class="btn btn-sm btn-outline-primary mt-auto">View Details</a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info">No verified placements found matching your criteria.</div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if page_obj.has_other_pages %}
+<nav class="mt-4">
+    <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+        {% endif %}
+        <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+        {% if page_obj.has_next %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}
