@@ -1,55 +1,66 @@
 {% extends 'base.html' %}
 {% block title %}Browse Placements{% endblock %}
-{% block content %}
-<h3 class="mb-4"><i class="bi bi-search me-2"></i>Verified Placements <span class="badge bg-secondary">{{ total }}</span></h3>
 
-<div class="card p-3 mb-4">
-    <form method="get" class="row g-2 align-items-end">
-        <div class="col-md-3">
-            <label class="form-label small">Search</label>
-            {{ form.q }}
-        </div>
-        <div class="col-md-2">
-            <label class="form-label small">Department</label>
-            {{ form.department }}
-        </div>
-        <div class="col-md-2">
-            <label class="form-label small">Course</label>
-            {{ form.course }}
-        </div>
-        <div class="col-md-2">
-            <label class="form-label small">Year</label>
-            {{ form.year }}
-        </div>
-        <div class="col-md-2">
-            <label class="form-label small">Min Rating</label>
-            {{ form.min_rating }}
-        </div>
-        <div class="col-md-1">
-            <button type="submit" class="btn btn-primary w-100"><i class="bi bi-search"></i></button>
-        </div>
-    </form>
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="mb-1 fw-bold">Verified Placements</h4>
+        <p class="text-muted mb-0">{{ total }} verified placement{{ total|pluralize }} found</p>
+    </div>
+</div>
+
+<!-- Search / Filter -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label small text-muted">Search</label>
+                {{ form.q }}
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small text-muted">Department</label>
+                {{ form.department }}
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small text-muted">Course</label>
+                {{ form.course }}
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small text-muted">Year</label>
+                {{ form.year }}
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small text-muted">Min Rating</label>
+                {{ form.min_rating }}
+            </div>
+            <div class="col-md-1">
+                <button type="submit" class="btn btn-primary w-100"><i class="bi bi-search"></i></button>
+            </div>
+        </form>
+    </div>
 </div>
 
 <div class="row g-3">
     {% for p in page_obj %}
     <div class="col-md-6 col-lg-4">
-        <div class="card h-100 p-3">
-            <div class="d-flex justify-content-between mb-2">
-                <h6 class="mb-0">{{ p.company.name }}</h6>
+        <div class="company-card">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <h5 class="mb-0">{{ p.company.name }}</h5>
                 <span class="text-warning small">
-                    {% for i in "12345" %}{% if forloop.counter <= p.rating %}<i class="bi bi-star-fill"></i>{% else %}<i class="bi bi-star"></i>{% endif %}{% endfor %}
+                    {% for i in "12345" %}{% if forloop.counter <= p.rating %}★{% else %}☆{% endif %}{% endfor %}
                 </span>
             </div>
-            <p class="mb-1"><strong>{{ p.role }}</strong></p>
-            <p class="text-muted small mb-2">{{ p.course }} &bull; {{ p.level }} Level &bull; {{ p.year }}</p>
-            <p class="small text-truncate">{{ p.experience_note|truncatewords:20 }}</p>
-            <a href="{% url 'placements:placement_detail' p.pk %}" class="btn btn-sm btn-outline-primary mt-auto">View Details</a>
+            <p class="fw-medium mb-1">{{ p.role }}</p>
+            <p class="text-muted small mb-2">{{ p.course }} • Level {{ p.level }} • {{ p.year }}</p>
+            <p class="small text-muted mb-3">{{ p.experience_note|truncatewords:18 }}</p>
+            <a href="{% url 'placements:placement_detail' p.pk %}" class="btn btn-sm btn-outline-primary">View Details</a>
         </div>
     </div>
     {% empty %}
     <div class="col-12">
-        <div class="alert alert-info">No verified placements found matching your criteria.</div>
+        <div class="card p-5 text-center text-muted">
+            No verified placements found matching your criteria.
+        </div>
     </div>
     {% endfor %}
 </div>

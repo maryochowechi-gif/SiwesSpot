@@ -4,9 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Placement Board{% endblock %} | FULafia SIWES</title>
+    <title>{% block title %}Dashboard{% endblock %} | SIWESpot</title>
 
-    <!-- Bootstrap 5 CSS -->
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Bootstrap Icons -->
@@ -19,101 +22,101 @@
 </head>
 <body>
 
-    <!-- ==================== NAVBAR ==================== -->
-    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
-        <div class="container">
-            <a class="navbar-brand" href="{% url 'placements:dashboard' %}">
-                <i class="bi bi-briefcase-fill me-2"></i>SIWES Placement Board
-            </a>
-
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="nav">
-                {% if user.is_authenticated %}
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'placements:dashboard' %}">
-                            <i class="bi bi-house me-1"></i>Dashboard
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'placements:placement_list' %}">
-                            <i class="bi bi-search me-1"></i>Browse Placements
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'placements:company_list' %}">
-                            <i class="bi bi-building me-1"></i>Companies
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'placements:recommendations' %}">
-                            <i class="bi bi-stars me-1"></i>Recommendations
-                        </a>
-                    </li>
-
-                    {% if user.is_student %}
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'placements:add_placement' %}">
-                            <i class="bi bi-plus-circle me-1"></i>Add Placement
-                        </a>
-                    </li>
-                    {% endif %}
-
-                    {% if user.is_coordinator or user.is_admin_user or user.is_superuser %}
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'placements:review_queue' %}">
-                            <i class="bi bi-clipboard-check me-1"></i>Review Queue
-                        </a>
-                    </li>
-                    {% endif %}
-
-                    {% if user.is_admin_user or user.is_superuser %}
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'placements:admin_dashboard' %}">
-                            <i class="bi bi-gear me-1"></i>Admin
-                        </a>
-                    </li>
-                    {% endif %}
-                </ul>
-
-                <ul class="navbar-nav">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
-                            <i class="bi bi-person-circle me-1"></i>
-                            {{ user.get_full_name|default:user.username }}
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end">
-                            <li>
-                                <a class="dropdown-item" href="{% url 'accounts:profile' %}">Profile</a>
-                            </li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li>
-                                <a class="dropdown-item" href="{% url 'accounts:logout' %}">Logout</a>
-                            </li>
-                        </ul>
-                    </li>
-                </ul>
-
-                {% else %}
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'accounts:login' %}">Login</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'accounts:register' %}">Register</a>
-                    </li>
-                </ul>
-                {% endif %}
-            </div>
+{% if user.is_authenticated %}
+<!-- ==================== SIDEBAR ==================== -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <div class="logo-icon">
+            <i class="bi bi-briefcase-fill"></i>
         </div>
+        <div>
+            <h1>SIWESpot</h1>
+            <small>Find Your Perfect SIWES Placement</small>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a href="{% url 'placements:dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+            <i class="bi bi-grid-1x2-fill"></i> Dashboard
+        </a>
+        <a href="{% url 'placements:placement_list' %}" class="nav-link {% if request.resolver_match.url_name == 'placement_list' %}active{% endif %}">
+            <i class="bi bi-search"></i> Browse Placements
+        </a>
+        <a href="{% url 'placements:company_list' %}" class="nav-link {% if request.resolver_match.url_name == 'company_list' %}active{% endif %}">
+            <i class="bi bi-building"></i> Companies
+        </a>
+        <a href="{% url 'placements:recommendations' %}" class="nav-link {% if request.resolver_match.url_name == 'recommendations' %}active{% endif %}">
+            <i class="bi bi-stars"></i> Recommendations
+        </a>
+
+        {% if user.is_student %}
+        <a href="{% url 'placements:add_placement' %}" class="nav-link {% if request.resolver_match.url_name == 'add_placement' %}active{% endif %}">
+            <i class="bi bi-plus-circle"></i> Add Placement
+        </a>
+        {% endif %}
+
+        <a href="{% url 'accounts:profile' %}" class="nav-link {% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+            <i class="bi bi-person"></i> My Profile
+        </a>
+
+        {% if user.is_coordinator or user.is_admin_user or user.is_superuser %}
+        <a href="{% url 'placements:review_queue' %}" class="nav-link {% if request.resolver_match.url_name == 'review_queue' or request.resolver_match.url_name == 'review_placement' %}active{% endif %}">
+            <i class="bi bi-clipboard-check"></i> Review Queue
+        </a>
+        {% endif %}
+
+        {% if user.is_admin_user or user.is_superuser %}
+        <a href="{% url 'placements:admin_dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
+            <i class="bi bi-gear"></i> Admin Panel
+        </a>
+        {% endif %}
+
+        <a href="{% url 'accounts:logout' %}" class="nav-link">
+            <i class="bi bi-box-arrow-left"></i> Logout
+        </a>
     </nav>
 
-    <!-- ==================== MESSAGES ==================== -->
+    <div class="sidebar-footer">
+        <div class="btn-skills">
+            <i class="bi bi-trophy"></i>
+            <div>
+                <div>Build Skills</div>
+                <small style="opacity:0.8;font-weight:400;">Build a Better Future</small>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- ==================== MAIN ==================== -->
+<div class="main-wrapper">
+    <!-- Topbar -->
+    <header class="topbar">
+        <div class="d-flex align-items-center gap-3">
+            <button class="btn btn-link d-lg-none p-0 text-dark" id="sidebarToggle">
+                <i class="bi bi-list fs-4"></i>
+            </button>
+            <div class="topbar-search d-none d-md-block">
+                <i class="bi bi-search"></i>
+                <input type="text" placeholder="Search for companies, roles...">
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <a href="{% url 'accounts:profile' %}" class="user-info">
+                <div class="user-avatar">
+                    {{ user.first_name|first|default:user.username|first|upper }}
+                </div>
+                <div class="d-none d-sm-block">
+                    <div style="font-weight:600;font-size:0.9rem;">{{ user.get_full_name|default:user.username }}</div>
+                    <small class="text-muted">{{ user.get_role_display }}</small>
+                </div>
+            </a>
+        </div>
+    </header>
+
+    <!-- Messages -->
     {% if messages %}
-    <div class="container mt-3">
+    <div class="px-4 pt-3">
         {% for message in messages %}
         <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
             {{ message }}
@@ -123,27 +126,41 @@
     </div>
     {% endif %}
 
-    <!-- ==================== MAIN CONTENT ==================== -->
-    <main class="container my-4">
+    <!-- Page Content -->
+    <div class="page-content">
         {% block content %}{% endblock %}
-    </main>
+    </div>
+</div>
 
-    <!-- ==================== FOOTER ==================== -->
-    <footer class="py-4">
-        <div class="container text-center">
-            <p class="mb-1">Federal University of Lafia &mdash; Department of Computer Science</p>
-            <p class="mb-0 small opacity-75">
-                Verified Industrial Attachment Placement Board &copy; 2026
-            </p>
+{% else %}
+<!-- Not logged in - simple centered layout -->
+<div class="min-vh-100 d-flex align-items-center justify-content-center" style="background: var(--bg);">
+    <div class="container">
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
-    </footer>
+        {% endfor %}
+        {% endif %}
+        {% block auth_content %}{% endblock %}
+    </div>
+</div>
+{% endif %}
 
-    <!-- Bootstrap 5 JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Custom JS -->
-    <script src="{% static 'js/main.js' %}"></script>
-
-    {% block extra_js %}{% endblock %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'js/main.js' %}"></script>
+<script>
+    // Mobile sidebar toggle
+    const toggleBtn = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('sidebar');
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('show');
+        });
+    }
+</script>
+{% block extra_js %}{% endblock %}
 </body>
 </html>

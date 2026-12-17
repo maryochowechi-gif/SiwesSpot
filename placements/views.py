@@ -58,14 +58,13 @@ def add_placement(request):
         return redirect('placements:dashboard')
 
     if request.method == 'POST':
-        form = PlacementForm(request.POST, request.FILES, user=request.user)
+        form = PlacementForm(request.POST, request.FILES, user=request.user)  # ← supports file upload
         if form.is_valid():
             form.save()
             messages.success(request, 'Your placement has been submitted and is pending verification.')
             return redirect('placements:dashboard')
     else:
         form = PlacementForm(user=request.user)
-
     return render(request, 'placements/add_placement.html', {'form': form})
 
 

@@ -1,20 +1,67 @@
 {% extends 'base.html' %}
-{% block title %}Profile{% endblock %}
+{% block title %}My Profile{% endblock %}
+
 {% block content %}
 <div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card p-4">
-            <h3 class="mb-4"><i class="bi bi-person-circle me-2"></i>My Profile</h3>
-            <table class="table table-borderless">
-                <tr><th>Username</th><td>{{ user.username }}</td></tr>
-                <tr><th>Full Name</th><td>{{ user.get_full_name|default:"—" }}</td></tr>
-                <tr><th>Email</th><td>{{ user.email }}</td></tr>
-                <tr><th>Role</th><td><span class="badge bg-primary">{{ user.get_role_display }}</span></td></tr>
-                {% if user.matric_number %}<tr><th>Matric Number</th><td>{{ user.matric_number }}</td></tr>{% endif %}
-                {% if user.department %}<tr><th>Department</th><td>{{ user.department }}</td></tr>{% endif %}
-                {% if user.course %}<tr><th>Course</th><td>{{ user.course }}</td></tr>{% endif %}
-                {% if user.level %}<tr><th>Level</th><td>{{ user.level }}</td></tr>{% endif %}
-            </table>
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>My Profile</span>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'accounts:edit_profile' %}" class="btn btn-sm btn-primary">
+                        <i class="bi bi-pencil me-1"></i> Edit Profile
+                    </a>
+                    <a href="{% url 'accounts:change_password' %}" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-key me-1"></i> Change Password
+                    </a>
+                </div>
+            </div>
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="user-avatar" style="width:64px;height:64px;font-size:1.5rem;background:#2563eb;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;">
+                        {{ user.first_name|first|default:user.username|first|upper }}
+                    </div>
+                    <div>
+                        <h4 class="mb-0 fw-bold">{{ user.get_full_name|default:user.username }}</h4>
+                        <span class="badge bg-primary">{{ user.get_role_display }}</span>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="text-muted small">Username</label>
+                        <p class="fw-medium mb-0">{{ user.username }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="text-muted small">Email</label>
+                        <p class="fw-medium mb-0">{{ user.email|default:"—" }}</p>
+                    </div>
+                    {% if user.matric_number %}
+                    <div class="col-md-6">
+                        <label class="text-muted small">Matric Number</label>
+                        <p class="fw-medium mb-0">{{ user.matric_number }}</p>
+                    </div>
+                    {% endif %}
+                    {% if user.department %}
+                    <div class="col-md-6">
+                        <label class="text-muted small">Department</label>
+                        <p class="fw-medium mb-0">{{ user.department }}</p>
+                    </div>
+                    {% endif %}
+                    {% if user.course %}
+                    <div class="col-md-6">
+                        <label class="text-muted small">Course</label>
+                        <p class="fw-medium mb-0">{{ user.course }}</p>
+                    </div>
+                    {% endif %}
+                    {% if user.level %}
+                    <div class="col-md-6">
+                        <label class="text-muted small">Level</label>
+                        <p class="fw-medium mb-0">{{ user.level }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
         </div>
     </div>
 </div>

@@ -1,24 +1,33 @@
 {% extends 'base.html' %}
 {% block title %}Login{% endblock %}
-{% block content %}
+
+{% block auth_content %}
 <div class="row justify-content-center">
     <div class="col-md-5">
+        <div class="text-center mb-4">
+            <div class="d-inline-flex align-items-center gap-2 mb-2">
+                <div style="width:42px;height:42px;background:#2563eb;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;">
+                    <i class="bi bi-briefcase-fill"></i>
+                </div>
+                <h3 class="fw-bold mb-0">SIWESpot</h3>
+            </div>
+            <p class="text-muted">Sign in to your account</p>
+        </div>
         <div class="card p-4">
-            <h3 class="text-center mb-4"><i class="bi bi-box-arrow-in-right me-2"></i>Login</h3>
             <form method="post">
                 {% csrf_token %}
                 <div class="mb-3">
-                    <label class="form-label">Username</label>
+                    <label class="form-label fw-medium">Username</label>
                     {{ form.username }}
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Password</label>
+                    <label class="form-label fw-medium">Password</label>
                     {{ form.password }}
                 </div>
                 <button type="submit" class="btn btn-primary w-100">Login</button>
             </form>
             <hr>
-            <p class="text-center mb-0">
+            <p class="text-center mb-0 small">
                 Don't have an account? <a href="{% url 'accounts:register' %}">Register as Student</a>
             </p>
         </div>

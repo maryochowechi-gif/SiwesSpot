@@ -1,90 +1,145 @@
 {% extends 'base.html' %}
 {% block title %}Dashboard{% endblock %}
+
 {% block content %}
-<div class="hero text-center mb-4">
-    <div class="container">
-        <h2>Welcome, {{ user.get_full_name|default:user.username }}!</h2>
-        <p class="mb-0 opacity-75">Find verified industrial attachment placements tailored for you</p>
-    </div>
+<!-- Welcome Banner -->
+<div class="welcome-banner">
+    <h2>Welcome Back, {{ user.get_full_name|default:user.username }}!</h2>
+    <p>Your SIWES journey is on track. Explore opportunities and build your career.</p>
+    <a href="{% url 'placements:placement_list' %}" class="btn btn-light">
+        Browse Placements <i class="bi bi-arrow-right ms-1"></i>
+    </a>
 </div>
 
+<!-- Stats -->
 <div class="row g-3 mb-4">
-    <div class="col-md-4">
-        <div class="card stat-card">
-            <h3>{{ confirmed_count|default:0 }}</h3>
-            <p class="text-muted mb-0">Confirmed Placements</p>
+    <div class="col-6 col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon blue"><i class="bi bi-briefcase"></i></div>
+            <div>
+                <h3>{{ confirmed_count|default:0 }}</h3>
+                <p>Total Placements</p>
+            </div>
         </div>
     </div>
-    <div class="col-md-4">
-        <div class="card stat-card">
-            <h3>{{ pending_count|default:0 }}</h3>
-            <p class="text-muted mb-0">Pending Review</p>
+    <div class="col-6 col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon green"><i class="bi bi-people"></i></div>
+            <div>
+                <h3>{{ pending_count|default:0 }}</h3>
+                <p>Pending</p>
+            </div>
         </div>
     </div>
-    <div class="col-md-4">
-        <div class="card stat-card">
-            <h3>{{ recommendations|length }}</h3>
-            <p class="text-muted mb-0">Recommendations</p>
+    <div class="col-6 col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon purple"><i class="bi bi-building"></i></div>
+            <div>
+                <h3>{{ recommendations|length }}</h3>
+                <p>Recommendations</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon orange"><i class="bi bi-star"></i></div>
+            <div>
+                <h3>{{ my_placements|length }}</h3>
+                <p>My Submissions</p>
+            </div>
         </div>
     </div>
 </div>
 
 <div class="row g-4">
+    <!-- Recent Activity / My Submissions -->
     <div class="col-lg-7">
-        <div class="card p-3">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>My Submissions</h5>
-                <a href="{% url 'placements:add_placement' %}" class="btn btn-sm btn-primary"><i class="bi bi-plus"></i> Add New</a>
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>My Submissions</span>
+                <a href="{% url 'placements:add_placement' %}" class="btn btn-sm btn-primary">
+                    <i class="bi bi-plus"></i> Add New
+                </a>
             </div>
-            {% if my_placements %}
-            <div class="table-responsive">
-                <table class="table table-hover align-middle">
-                    <thead><tr><th>Company</th><th>Role</th><th>Year</th><th>Status</th></tr></thead>
-                    <tbody>
-                    {% for p in my_placements %}
-                    <tr>
-                        <td>{{ p.company.name }}</td>
-                        <td>{{ p.role }}</td>
-                        <td>{{ p.year }}</td>
-                        <td>
-                            {% if p.status == 'confirmed' %}
-                            <span class="badge badge-confirmed">Confirmed</span>
-                            {% elif p.status == 'pending' %}
-                            <span class="badge badge-pending">Pending</span>
-                            {% else %}
-                            <span class="badge badge-rejected">Rejected</span>
-                            {% endif %}
-                        </td>
-                    </tr>
-                    {% endfor %}
-                    </tbody>
-                </table>
+            <div class="card-body p-0">
+                {% if my_placements %}
+                <div class="table-responsive">
+                    <table class="table-modern">
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Role</th>
+                                <th>Year</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for p in my_placements %}
+                            <tr>
+                                <td>
+                                    <a href="{% url 'placements:placement_detail' p.pk %}" class="text-decoration-none text-dark fw-medium">
+                                        {{ p.company.name }}
+                                    </a>
+                                </td>
+                                <td>{{ p.role }}</td>
+                                <td>{{ p.year }}</td>
+                                <td>
+                                    {% if p.status == 'confirmed' %}
+                                    <span class="badge badge-confirmed rounded-pill px-2">Confirmed</span>
+                                    {% elif p.status == 'pending' %}
+                                    <span class="badge badge-pending rounded-pill px-2">Pending</span>
+                                    {% else %}
+                                    <span class="badge badge-rejected rounded-pill px-2">Rejected</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-5 text-muted">
+                    <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                    No submissions yet.
+                    <a href="{% url 'placements:add_placement' %}">Add your first placement</a>
+                </div>
+                {% endif %}
             </div>
-            {% else %}
-            <p class="text-muted text-center py-3">You haven't submitted any placement yet. <a href="{% url 'placements:add_placement' %}">Add one now</a>.</p>
-            {% endif %}
         </div>
     </div>
+
+    <!-- Top Recommendations -->
     <div class="col-lg-5">
-        <div class="card p-3">
-            <h5 class="mb-3"><i class="bi bi-stars me-2"></i>Recommended for You</h5>
-            {% if recommendations %}
-            {% for rec in recommendations %}
-            <div class="card recommendation-card mb-2 p-3">
-                <div class="d-flex justify-content-between">
-                    <strong>{{ rec.company.name }}</strong>
-                    <span class="text-warning">{% for i in "12345" %}{% if forloop.counter <= rec.avg_rating %}<i class="bi bi-star-fill"></i>{% else %}<i class="bi bi-star"></i>{% endif %}{% endfor %}</span>
-                </div>
-                <small class="text-muted">{{ rec.reason }}</small>
-                <div class="mt-1">
-                    <a href="{% url 'placements:company_detail' rec.company.pk %}" class="btn btn-sm btn-outline-primary">View Company</a>
-                </div>
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Top Recommended Companies</span>
+                <a href="{% url 'placements:recommendations' %}" class="btn btn-sm btn-outline-primary">View All</a>
             </div>
-            {% endfor %}
-            <a href="{% url 'placements:recommendations' %}" class="btn btn-link btn-sm">See all recommendations →</a>
-            {% else %}
-            <p class="text-muted">Complete your profile (course & level) and wait for verified placements to get recommendations.</p>
-            {% endif %}
+            <div class="card-body">
+                {% if recommendations %}
+                    {% for rec in recommendations %}
+                    <div class="d-flex align-items-center justify-content-between mb-3 pb-3 {% if not forloop.last %}border-bottom{% endif %}">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="stat-icon blue" style="width:40px;height:40px;font-size:1rem;">
+                                <i class="bi bi-building"></i>
+                            </div>
+                            <div>
+                                <div class="fw-semibold">{{ rec.company.name }}</div>
+                                <small class="text-muted">
+                                    <span class="text-warning">★</span> {{ rec.avg_rating }}
+                                    &bull; {{ rec.total_placements }} review{{ rec.total_placements|pluralize }}
+                                </small>
+                            </div>
+                        </div>
+                        <a href="{% url 'placements:company_detail' rec.company.pk %}" class="btn btn-sm btn-outline-primary">View</a>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                <p class="text-muted text-center py-3 mb-0">
+                    Complete your profile (course & level) to get recommendations.
+                </p>
+                {% endif %}
+            </div>
         </div>
     </div>
 </div>

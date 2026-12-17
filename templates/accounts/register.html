@@ -1,18 +1,24 @@
 {% extends 'base.html' %}
 {% block title %}{{ title }}{% endblock %}
 
-{% block content %}
+{% block auth_content %}
 <div class="row justify-content-center">
-    <div class="col-md-7">
+    <div class="col-md-6">
+        <div class="text-center mb-4">
+            <div class="d-inline-flex align-items-center gap-2 mb-2">
+                <div style="width:42px;height:42px;background:#2563eb;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;">
+                    <i class="bi bi-briefcase-fill"></i>
+                </div>
+                <h3 class="fw-bold mb-0">SIWESpot</h3>
+            </div>
+            <p class="text-muted">{{ title }}</p>
+        </div>
         <div class="card p-4">
-            <h3 class="text-center mb-4">{{ title }}</h3>
-
             <form method="post">
                 {% csrf_token %}
-
                 {% for field in form %}
                 <div class="mb-3">
-                    <label class="form-label">{{ field.label }}</label>
+                    <label class="form-label fw-medium">{{ field.label }}</label>
                     {{ field }}
                     {% if field.errors %}
                     <div class="text-danger small">{{ field.errors }}</div>
@@ -22,14 +28,11 @@
                     {% endif %}
                 </div>
                 {% endfor %}
-
                 <button type="submit" class="btn btn-primary w-100">Register</button>
             </form>
-
             <hr>
-            <p class="text-center mb-0">
-                Already have an account?
-                <a href="{% url 'accounts:login' %}">Login</a>
+            <p class="text-center mb-0 small">
+                Already have an account? <a href="{% url 'accounts:login' %}">Login</a>
             </p>
         </div>
     </div>

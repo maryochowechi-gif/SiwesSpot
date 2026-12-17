@@ -4,76 +4,95 @@
 {% block content %}
 <div class="row justify-content-center">
     <div class="col-lg-8">
-        <div class="card p-4">
-            <h3 class="mb-4">
+        <div class="card">
+            <div class="card-header">
                 <i class="bi bi-plus-circle me-2"></i>Submit Placement Experience
-            </h3>
-            <p class="text-muted">
-                Your submission will be reviewed by a coordinator before it becomes public.
-            </p>
+            </div>
+            <div class="card-body p-4">
+                <p class="text-muted mb-4">
+                    Share your SIWES experience to help others. Your submission will be reviewed by a coordinator.
+                    You can also upload your acceptance letter as proof.
+                </p>
 
-            <form method="post">
-                {% csrf_token %}
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
 
-                <div class="row g-3">
-                    <div class="col-md-8">
-                        <label class="form-label">Company Name *</label>
-                        {{ form.company_name }}
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label">Company Location</label>
-                        {{ form.company_location }}
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label">Role / Position *</label>
-                        {{ form.role }}
-                    </div>
-                    <div class="col-md-3">
-                        <label class="form-label">Year *</label>
-                        {{ form.year }}
-                    </div>
-                    <div class="col-md-3">
-                        <label class="form-label">Level *</label>
-                        {{ form.level }}
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label">Course *</label>
-                        {{ form.course }}
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label">Department *</label>
-                        {{ form.department }}
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label">Allowance</label>
-                        {{ form.allowance }}
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label">How did you secure it? *</label>
-                        {{ form.how_secured }}
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label">Rating *</label>
-                        {{ form.rating }}
-                    </div>
-                    <div class="col-12">
-                        <label class="form-label">Experience Note *</label>
-                        {{ form.experience_note }}
-                    </div>
-                </div>
+                    <div class="row g-3">
+                        <div class="col-md-8">
+                            <label class="form-label fw-medium">Company Name *</label>
+                            {{ form.company_name }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-medium">Company Location</label>
+                            {{ form.company_location }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-medium">Role / Position *</label>
+                            {{ form.role }}
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-medium">Year *</label>
+                            {{ form.year }}
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-medium">Level *</label>
+                            {{ form.level }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-medium">Course *</label>
+                            {{ form.course }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-medium">Department *</label>
+                            {{ form.department }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-medium">Allowance</label>
+                            {{ form.allowance }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-medium">How did you secure it? *</label>
+                            {{ form.how_secured }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-medium">Rating *</label>
+                            {{ form.rating }}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-medium">Experience Note *</label>
+                            {{ form.experience_note }}
+                        </div>
 
-                {% if form.errors %}
-                <div class="alert alert-danger mt-3">
-                    Please correct the errors below.
-                    {{ form.errors }}
-                </div>
-                {% endif %}
+                        <!-- Acceptance Letter -->
+                        <div class="col-12">
+                            <label class="form-label fw-medium">
+                                <i class="bi bi-paperclip me-1"></i>Acceptance Letter
+                            </label>
+                            {{ form.acceptance_letter }}
+                            <div class="form-text">
+                                Accepted formats: <strong>PDF, JPG, PNG</strong> — Max size: <strong>5MB</strong>
+                            </div>
+                            {% if form.acceptance_letter.errors %}
+                            <div class="text-danger small">{{ form.acceptance_letter.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
 
-                <div class="mt-4 d-flex gap-2">
-                    <button type="submit" class="btn btn-primary">Submit for Verification</button>
-                    <a href="{% url 'placements:dashboard' %}" class="btn btn-outline-secondary">Cancel</a>
-                </div>
-            </form>
+                    {% if form.errors %}
+                    <div class="alert alert-danger mt-3">
+                        Please correct the errors below.
+                        {{ form.errors }}
+                    </div>
+                    {% endif %}
+
+                    <div class="mt-4 d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-send me-1"></i> Submit for Verification
+                        </button>
+                        <a href="{% url 'placements:dashboard' %}" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 </div>

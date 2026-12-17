@@ -1,38 +1,54 @@
 {% extends 'base.html' %}
 {% block title %}Recommendations{% endblock %}
+
 {% block content %}
-<h3 class="mb-2"><i class="bi bi-stars me-2"></i>Recommended Companies for You</h3>
-<p class="text-muted mb-4">Based on your course ({{ user.course }}) and level ({{ user.level }}). Recommendations explain why they match you.</p>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="mb-1 fw-bold">Recommended Companies for You</h4>
+        <p class="text-muted mb-0">
+            Based on your course ({{ user.course|default:"—" }}) and level ({{ user.level|default:"—" }}).
+        </p>
+    </div>
+</div>
 
 {% if recommendations %}
 <div class="row g-3">
     {% for rec in recommendations %}
-    <div class="col-md-6">
-        <div class="card recommendation-card p-3 h-100">
-            <div class="d-flex justify-content-between align-items-start">
-                <h5 class="mb-1">{{ rec.company.name }}</h5>
-                <span class="badge bg-success">Match {{ rec.similarity }}</span>
+    <div class="col-md-6 col-lg-4">
+        <div class="company-card">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <div class="company-icon">
+                    <i class="bi bi-stars"></i>
+                </div>
+                {% if rec.similarity >= 0.5 %}
+                <span class="badge-soft badge-soft-green">Highly Recommended</span>
+                {% else %}
+                <span class="badge-soft badge-soft-blue">Recommended</span>
+                {% endif %}
             </div>
-            <div class="text-warning mb-2">
-                {% for i in "12345" %}{% if forloop.counter <= rec.avg_rating %}<i class="bi bi-star-fill"></i>{% else %}<i class="bi bi-star"></i>{% endif %}{% endfor %}
-                <small class="text-muted">({{ rec.total_placements }} placement{{ rec.total_placements|pluralize }})</small>
+            <h5>{{ rec.company.name }}</h5>
+            <div class="rating mb-2">
+                <span class="text-warning">★</span> {{ rec.avg_rating }}
+                <span class="text-muted">({{ rec.total_placements }} review{{ rec.total_placements|pluralize }})</span>
             </div>
-            <p class="mb-2"><i class="bi bi-info-circle me-1"></i>{{ rec.reason }}</p>
+            <p class="small text-muted mb-3">{{ rec.reason }}</p>
             {% if rec.sample_roles %}
-            <p class="small text-muted mb-2">Roles: {{ rec.sample_roles|join:", " }}</p>
+            <p class="small mb-3"><strong>Roles:</strong> {{ rec.sample_roles|join:", " }}</p>
             {% endif %}
-            <a href="{% url 'placements:company_detail' rec.company.pk %}" class="btn btn-sm btn-primary mt-auto">View Company</a>
+            <a href="{% url 'placements:company_detail' rec.company.pk %}" class="btn btn-sm btn-primary w-100">
+                View Details →
+            </a>
         </div>
     </div>
     {% endfor %}
 </div>
 {% else %}
-<div class="alert alert-info">
-    No recommendations available yet. This can happen if:
-    <ul class="mb-0">
-        <li>Your profile is missing course or level information</li>
-        <li>There are not enough verified placements matching your course</li>
-    </ul>
+<div class="card p-5 text-center">
+    <i class="bi bi-stars fs-1 text-muted d-block mb-3"></i>
+    <h5>No recommendations yet</h5>
+    <p class="text-muted mb-0">
+        Make sure your profile has Course and Level filled, and that there are verified placements matching your course.
+    </p>
 </div>
 {% endif %}
 {% endblock %}

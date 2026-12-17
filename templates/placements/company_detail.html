@@ -1,42 +1,53 @@
 {% extends 'base.html' %}
 {% block title %}{{ company.name }}{% endblock %}
+
 {% block content %}
-<div class="card p-4 mb-4">
-    <div class="d-flex justify-content-between align-items-start">
-        <div>
-            <h2>{{ company.name }}</h2>
-            {% if company.location %}<p class="text-muted mb-1"><i class="bi bi-geo-alt"></i> {{ company.location }}</p>{% endif %}
-            {% if company.website %}<p><a href="{{ company.website }}" target="_blank">{{ company.website }}</a></p>{% endif %}
-        </div>
-        <div class="text-end">
-            <div class="text-warning fs-4">
-                {% for i in "12345" %}{% if forloop.counter <= avg_rating %}<i class="bi bi-star-fill"></i>{% else %}<i class="bi bi-star"></i>{% endif %}{% endfor %}
+<div class="card mb-4">
+    <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start">
+            <div>
+                <h2 class="fw-bold mb-1">{{ company.name }}</h2>
+                {% if company.location %}
+                <p class="text-muted mb-1"><i class="bi bi-geo-alt"></i> {{ company.location }}</p>
+                {% endif %}
+                {% if company.website %}
+                <p class="mb-0"><a href="{{ company.website }}" target="_blank">{{ company.website }}</a></p>
+                {% endif %}
             </div>
-            <small class="text-muted">{{ avg_rating }} avg &bull; {{ review_count }} reviews</small>
-            <div class="mt-1"><span class="badge bg-primary">Bayesian Score: {{ bayesian_score }}</span></div>
+            <div class="text-end">
+                <div class="text-warning fs-4">
+                    {% for i in "12345" %}{% if forloop.counter <= avg_rating %}★{% else %}☆{% endif %}{% endfor %}
+                </div>
+                <small class="text-muted">{{ avg_rating }} avg • {{ review_count }} reviews</small>
+                <div class="mt-1"><span class="badge bg-primary rounded-pill">Bayesian Score: {{ bayesian_score }}</span></div>
+            </div>
         </div>
+        {% if company.description %}
+        <p class="mt-3 mb-0">{{ company.description }}</p>
+        {% endif %}
     </div>
-    {% if company.description %}<p class="mt-3">{{ company.description }}</p>{% endif %}
 </div>
 
-<h5 class="mb-3">Verified Placement Experiences</h5>
+<h5 class="mb-3 fw-semibold">Verified Placement Experiences</h5>
 <div class="row g-3">
     {% for p in placements %}
     <div class="col-md-6">
-        <div class="card p-3">
+        <div class="company-card">
             <div class="d-flex justify-content-between">
                 <strong>{{ p.role }}</strong>
                 <span class="text-warning small">
-                    {% for i in "12345" %}{% if forloop.counter <= p.rating %}<i class="bi bi-star-fill"></i>{% else %}<i class="bi bi-star"></i>{% endif %}{% endfor %}
+                    {% for i in "12345" %}{% if forloop.counter <= p.rating %}★{% else %}☆{% endif %}{% endfor %}
                 </span>
             </div>
-            <small class="text-muted">{{ p.course }} &bull; Level {{ p.level }} &bull; {{ p.year }}</small>
+            <small class="text-muted">{{ p.course }} • Level {{ p.level }} • {{ p.year }}</small>
             <p class="small mt-2 mb-1">{{ p.experience_note|truncatewords:30 }}</p>
-            <small class="text-muted">How secured: {{ p.how_secured }} {% if p.allowance %}&bull; Allowance: {{ p.allowance }}{% endif %}</small>
+            <small class="text-muted">How secured: {{ p.how_secured }} {% if p.allowance %}• Allowance: {{ p.allowance }}{% endif %}</small>
         </div>
     </div>
     {% empty %}
-    <div class="col-12"><p class="text-muted">No verified placements for this company yet.</p></div>
+    <div class="col-12">
+        <p class="text-muted">No verified placements for this company yet.</p>
+    </div>
     {% endfor %}
 </div>
 {% endblock %}

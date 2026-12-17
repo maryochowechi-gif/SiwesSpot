@@ -1,40 +1,63 @@
 {% extends 'base.html' %}
 {% block title %}Review Queue{% endblock %}
-{% block content %}
-<h3 class="mb-4"><i class="bi bi-clipboard-check me-2"></i>Placement Review Queue</h3>
 
-{% if placements %}
-<div class="table-responsive">
-    <table class="table table-hover align-middle bg-white rounded">
-        <thead class="table-light">
-            <tr>
-                <th>Student</th>
-                <th>Matric</th>
-                <th>Company</th>
-                <th>Role</th>
-                <th>Course / Level</th>
-                <th>Year</th>
-                <th>Submitted</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for p in placements %}
-        <tr>
-            <td>{{ p.student.get_full_name|default:p.student.username }}</td>
-            <td>{{ p.student.matric_number|default:"—" }}</td>
-            <td>{{ p.company.name }}</td>
-            <td>{{ p.role }}</td>
-            <td>{{ p.course }} / {{ p.level }}</td>
-            <td>{{ p.year }}</td>
-            <td>{{ p.created_at|date:"d M Y" }}</td>
-            <td><a href="{% url 'placements:review_placement' p.pk %}" class="btn btn-sm btn-primary">Review</a></td>
-        </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="mb-1 fw-bold">Placement Review Queue</h4>
+        <p class="text-muted mb-0">Review and verify student placement submissions.</p>
+    </div>
 </div>
-{% else %}
-<div class="alert alert-success">No pending placements. All caught up!</div>
-{% endif %}
+
+<div class="card">
+    <div class="card-body p-0">
+        {% if placements %}
+        <div class="table-responsive">
+            <table class="table-modern">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Matric</th>
+                        <th>Company</th>
+                        <th>Role</th>
+                        <th>Course / Level</th>
+                        <th>Year</th>
+                        <th>Letter</th>
+                        <th>Submitted</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in placements %}
+                    <tr>
+                        <td class="fw-medium">{{ p.student.get_full_name|default:p.student.username }}</td>
+                        <td>{{ p.student.matric_number|default:"—" }}</td>
+                        <td>{{ p.company.name }}</td>
+                        <td>{{ p.role }}</td>
+                        <td>{{ p.course }} / {{ p.level }}</td>
+                        <td>{{ p.year }}</td>
+                        <td>
+                            {% if p.acceptance_letter %}
+                            <span class="badge-soft badge-soft-green">Yes</span>
+                            {% else %}
+                            <span class="badge-soft badge-soft-orange">No</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ p.created_at|date:"d M Y" }}</td>
+                        <td>
+                            <a href="{% url 'placements:review_placement' p.pk %}" class="btn btn-sm btn-primary">Review</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5 text-muted">
+            <i class="bi bi-check2-all fs-1 d-block mb-2"></i>
+            No pending placements. All caught up!
+        </div>
+        {% endif %}
+    </div>
+</div>
 {% endblock %}

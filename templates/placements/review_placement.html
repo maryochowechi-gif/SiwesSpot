@@ -1,49 +1,78 @@
 {% extends 'base.html' %}
 {% block title %}Review Placement{% endblock %}
+
 {% block content %}
 <div class="row justify-content-center">
     <div class="col-lg-8">
-        <div class="card p-4 mb-3">
-            <h4>Review Placement Submission</h4>
-            <hr>
-            <div class="row">
-                <div class="col-md-6">
-                    <p><strong>Student:</strong> {{ placement.student.get_full_name|default:placement.student.username }}</p>
-                    <p><strong>Matric:</strong> {{ placement.student.matric_number|default:"—" }}</p>
-                    <p><strong>Department:</strong> {{ placement.department }}</p>
-                    <p><strong>Course / Level:</strong> {{ placement.course }} / {{ placement.level }}</p>
-                </div>
-                <div class="col-md-6">
-                    <p><strong>Company:</strong> {{ placement.company.name }}</p>
-                    <p><strong>Role:</strong> {{ placement.role }}</p>
-                    <p><strong>Year:</strong> {{ placement.year }}</p>
-                    <p><strong>Rating:</strong> {{ placement.rating }} / 5</p>
-                </div>
+        <div class="card mb-3">
+            <div class="card-header">
+                <i class="bi bi-clipboard-check me-2"></i>Review Placement Submission
             </div>
-            <p><strong>Allowance:</strong> {{ placement.allowance|default:"Not specified" }}</p>
-            <p><strong>How Secured:</strong> {{ placement.how_secured }}</p>
-            <p><strong>Experience Note:</strong></p>
-            <div class="bg-light p-3 rounded">{{ placement.experience_note }}</div>
+            <div class="card-body p-4">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p class="mb-2"><strong>Student:</strong> {{ placement.student.get_full_name|default:placement.student.username }}</p>
+                        <p class="mb-2"><strong>Matric:</strong> {{ placement.student.matric_number|default:"—" }}</p>
+                        <p class="mb-2"><strong>Department:</strong> {{ placement.department }}</p>
+                        <p class="mb-2"><strong>Course / Level:</strong> {{ placement.course }} / {{ placement.level }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-2"><strong>Company:</strong> {{ placement.company.name }}</p>
+                        <p class="mb-2"><strong>Role:</strong> {{ placement.role }}</p>
+                        <p class="mb-2"><strong>Year:</strong> {{ placement.year }}</p>
+                        <p class="mb-2"><strong>Rating:</strong> {{ placement.rating }} / 5</p>
+                    </div>
+                </div>
+
+                <p class="mb-2"><strong>Allowance:</strong> {{ placement.allowance|default:"Not specified" }}</p>
+                <p class="mb-2"><strong>How Secured:</strong> {{ placement.how_secured }}</p>
+
+                <p class="mb-1 mt-3"><strong>Experience Note:</strong></p>
+                <div class="bg-light p-3 rounded mb-4">{{ placement.experience_note }}</div>
+
+                <!-- Acceptance Letter -->
+                <h6 class="mb-2"><i class="bi bi-file-earmark-text me-1"></i>Acceptance Letter (Proof)</h6>
+                {% if placement.acceptance_letter %}
+                <div class="border rounded p-3 bg-light d-flex align-items-center justify-content-between mb-2">
+                    <div>
+                        <i class="bi bi-paperclip me-2"></i>
+                        <strong>{{ placement.filename }}</strong>
+                    </div>
+                    <a href="{{ placement.acceptance_letter.url }}" target="_blank" class="btn btn-primary btn-sm">
+                        <i class="bi bi-eye me-1"></i> View / Download Letter
+                    </a>
+                </div>
+                <small class="text-muted">Open the letter and verify before making a decision.</small>
+                {% else %}
+                <div class="alert alert-warning mb-0">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    No acceptance letter was uploaded for this placement.
+                </div>
+                {% endif %}
+            </div>
         </div>
 
-        <div class="card p-4">
-            <h5>Coordinator Decision</h5>
-            <form method="post">
-                {% csrf_token %}
-                <div class="mb-3">
-                    <label class="form-label">Action</label>
-                    <select name="action" class="form-select" required>
-                        <option value="confirm">Confirm (Publish)</option>
-                        <option value="reject">Reject</option>
-                    </select>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">Comment (optional)</label>
-                    <textarea name="comment" class="form-control" rows="3" placeholder="Reason for decision..."></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary">Submit Decision</button>
-                <a href="{% url 'placements:review_queue' %}" class="btn btn-outline-secondary">Cancel</a>
-            </form>
+        <div class="card">
+            <div class="card-header">Coordinator Decision</div>
+            <div class="card-body p-4">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Action</label>
+                        <select name="action" class="form-select" required>
+                            <option value="">---------</option>
+                            <option value="confirm">Confirm (Publish)</option>
+                            <option value="reject">Reject</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Comment (optional)</label>
+                        <textarea name="comment" class="form-control" rows="3" placeholder="Reason for decision..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Decision</button>
+                    <a href="{% url 'placements:review_queue' %}" class="btn btn-outline-secondary">Cancel</a>
+                </form>
+            </div>
         </div>
     </div>
 </div>

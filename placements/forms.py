@@ -2,6 +2,10 @@ from django import forms
 from .models import Placement, Company, Report
 
 
+ALLOWED_EXTENSIONS = ['pdf', 'jpg', 'jpeg', 'png']
+MAX_FILE_SIZE = 5 * 1024 * 1024  # 5 MB
+
+
 class PlacementForm(forms.ModelForm):
     company_name = forms.CharField(
         max_length=200,
@@ -15,12 +19,22 @@ class PlacementForm(forms.ModelForm):
         label="Company Location",
         widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'e.g. Lagos, Nigeria'})
     )
+    acceptance_letter = forms.FileField(
+        required=False,
+        label="Acceptance Letter",
+        help_text="Upload PDF, JPG or PNG (Max 5MB)",
+        widget=forms.ClearableFileInput(attrs={
+            'class': 'form-control',
+            'accept': '.pdf,.jpg,.jpeg,.png'
+        })
+    )
 
     class Meta:
         model = Placement
         fields = [
             'role', 'year', 'course', 'level', 'department',
-            'allowance', 'how_secured', 'rating', 'experience_note'
+            'allowance', 'how_secured', 'rating', 'experience_note',
+            'acceptance_letter'
         ]
         widgets = {
             'role': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'e.g. Software Developer Intern'}),
@@ -45,11 +59,20 @@ class PlacementForm(forms.ModelForm):
             self.fields['level'].initial = getattr(self.user, 'level', '')
             self.fields['department'].initial = getattr(self.user, 'department', '')
 
+    def clean_acceptance_letter(self):
+        file = self.cleaned_data.get('acceptance_letter')
+        if file:
+            ext = file.name.split('.')[-1].lower()
+            if ext not in ALLOWED_EXTENSIONS:
+                raise forms.ValidationError("Only PDF, JPG, and PNG files are allowed.")
+            if file.size > MAX_FILE_SIZE:
+                raise forms.ValidationError("File size must not exceed 5MB.")
+        return file
+
     def save(self, commit=True):
         company_name = self.cleaned_data['company_name'].strip()
         company_location = self.cleaned_data.get('company_location', '').strip()
 
-        # Case-insensitive lookup
         company = Company.objects.filter(name__iexact=company_name).first()
         if not company:
             company = Company.objects.create(name=company_name, location=company_location)

@@ -1,5 +1,5 @@
 from django import forms
-from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm, PasswordChangeForm
 from .models import User
 
 
@@ -75,3 +75,38 @@ class LoginForm(AuthenticationForm):
     password = forms.CharField(widget=forms.PasswordInput(attrs={
         'class': 'form-control', 'placeholder': 'Password'
     }))
+
+
+class ProfileUpdateForm(forms.ModelForm):
+    """Allow users to edit their profile information"""
+    class Meta:
+        model = User
+        fields = ['first_name', 'last_name', 'email', 'matric_number', 'department', 'course', 'level']
+        widgets = {
+            'first_name': forms.TextInput(attrs={'class': 'form-control'}),
+            'last_name': forms.TextInput(attrs={'class': 'form-control'}),
+            'email': forms.EmailInput(attrs={'class': 'form-control'}),
+            'matric_number': forms.TextInput(attrs={'class': 'form-control'}),
+            'department': forms.TextInput(attrs={'class': 'form-control'}),
+            'course': forms.TextInput(attrs={'class': 'form-control'}),
+            'level': forms.Select(choices=[
+                ('', 'Select Level'),
+                ('100', '100 Level'), ('200', '200 Level'),
+                ('300', '300 Level'), ('400', '400 Level'), ('500', '500 Level'),
+            ], attrs={'class': 'form-select'}),
+        }
+
+
+class CustomPasswordChangeForm(PasswordChangeForm):
+    """Styled password change form"""
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['old_password'].widget.attrs.update({
+            'class': 'form-control', 'placeholder': 'Current password'
+        })
+        self.fields['new_password1'].widget.attrs.update({
+            'class': 'form-control', 'placeholder': 'New password'
+        })
+        self.fields['new_password2'].widget.attrs.update({
+            'class': 'form-control', 'placeholder': 'Confirm new password'
+        })
